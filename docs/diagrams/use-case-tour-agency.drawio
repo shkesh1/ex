@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" modified="2026-04-15T09:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="use-case-tour-agency" name="UseCase">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Менеджер турфирмы" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Компания-организатор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="300" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Информационная система турфирмы" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="80" width="980" height="680" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="Оформить заявку на тур" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="180" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="Передать заявку организатору" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="180" width="270" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Проверить наличие мест" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="180" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="Забронировать место" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="280" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="Предложить альтернативный тур&#xa;или перенос даты" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="300" width="290" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="Просмотреть заявки по туру" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="450" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Выгрузить заявки в текстовый файл" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="450" width="290" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="Вести справочники туров, стран&#xa;и компаний-организаторов" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="580" width="360" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="2" target="6" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="3" target="6" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="3" target="11" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" source="3" target="12" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" edge="1" parent="1" source="3" target="13" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="4" target="8" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="4" target="9" style="endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" edge="1" parent="1" source="6" target="7" style="dashed=1;endArrow=block;html=1;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" source="7" target="8" style="dashed=1;endArrow=block;html=1;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" edge="1" parent="1" source="8" target="9" style="dashed=1;endArrow=open;html=1;" value="&lt;&lt;extend&gt;&gt; [места есть]">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" edge="1" parent="1" source="8" target="10" style="dashed=1;endArrow=open;html=1;" value="&lt;&lt;extend&gt;&gt; [мест нет]">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

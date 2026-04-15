@@ -1,0 +1,75 @@
+<mxfile host="app.diagrams.net" modified="2026-04-15T09:05:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="sequence-tour-request" name="Sequence">
+    <mxGraphModel dx="1800" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="10" value="Клиент" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="130" height="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="Менеджер" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="130" height="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="ИС турфирмы" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="130" height="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="Компания-организатор" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="40" width="170" height="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="БД" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="40" width="110" height="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="1. Предоставить данные клиента и тура" style="endArrow=block;html=1;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" value="2. Ввести заявку" style="endArrow=block;html=1;" edge="1" parent="1" source="11" target="12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="570" y="200" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="3. Сохранить заявку" style="endArrow=block;html=1;" edge="1" parent="1" source="12" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="260" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="4. Проверить наличие мест" style="endArrow=block;html=1;" edge="1" parent="1" source="12" target="13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="320" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" value="5a. Места есть: подтверждение + бронь" style="endArrow=block;html=1;" edge="1" parent="1" source="13" target="12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="570" y="390" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" value="6a. Обновить статус = Подтверждена" style="endArrow=block;html=1;" edge="1" parent="1" source="12" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="450" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="7a. Сообщить клиенту об успешном бронировании" style="endArrow=block;html=1;" edge="1" parent="1" source="11" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="510" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="37" value="5b. Мест нет: отказ" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="13" target="12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="570" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="6b. Обновить статус = Отклонена" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="12" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="39" value="7b. Предложить альтернативу/перенос" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="11" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="720" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

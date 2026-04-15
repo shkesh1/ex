@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" modified="2026-04-15T10:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="physical-data-model" name="PhysicalModel">
+    <mxGraphModel dx="1800" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="200" value="dbo.Countries&#xa;-------------------------------&#xa;CountryId INT PK IDENTITY(1,1)&#xa;Name NVARCHAR(120) NOT NULL UNIQUE&#xa;IsForeign BIT NOT NULL DEFAULT(0)" style="shape=swimlane;startSize=22;rounded=0;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="290" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="201" value="dbo.Organizers&#xa;-------------------------------&#xa;OrganizerId INT PK IDENTITY(1,1)&#xa;Name NVARCHAR(180) NOT NULL UNIQUE&#xa;ContactPhone NVARCHAR(30) NULL&#xa;ContactEmail NVARCHAR(120) NULL" style="shape=swimlane;startSize=22;rounded=0;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="320" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="202" value="dbo.Managers&#xa;-------------------------------&#xa;ManagerId INT PK IDENTITY(1,1)&#xa;FullName NVARCHAR(200) NOT NULL&#xa;Phone NVARCHAR(30) NULL&#xa;Email NVARCHAR(120) NULL" style="shape=swimlane;startSize=22;rounded=0;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="60" width="320" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="203" value="dbo.Tours&#xa;-------------------------------&#xa;TourId INT PK IDENTITY(1,1)&#xa;TourName NVARCHAR(200) NOT NULL&#xa;CountryId INT FK NOT NULL&#xa;OrganizerId INT FK NOT NULL&#xa;ManagerId INT FK NOT NULL&#xa;StartDate DATE NOT NULL&#xa;Capacity INT NOT NULL&#xa;CHECK (Capacity &gt; 0)" style="shape=swimlane;startSize=22;rounded=0;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="50" width="350" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="204" value="dbo.Clients&#xa;-------------------------------&#xa;ClientId INT PK IDENTITY(1,1)&#xa;FullName NVARCHAR(200) NOT NULL&#xa;Age INT NOT NULL CHECK (Age &gt;= 0 AND Age &lt;= 120)&#xa;PassportNumber NVARCHAR(30) NOT NULL&#xa;InternationalPassportNumber NVARCHAR(30) NULL" style="shape=swimlane;startSize=22;rounded=0;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="360" width="340" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="205" value="dbo.BookingRequests&#xa;-------------------------------&#xa;BookingRequestId INT PK IDENTITY(1,1)&#xa;TourId INT FK NOT NULL&#xa;ClientId INT FK NOT NULL&#xa;RequestedDate DATE NOT NULL&#xa;CreatedAt DATETIME2(0) NOT NULL DEFAULT SYSUTCDATETIME()&#xa;Status NVARCHAR(20) NOT NULL&#xa;OrganizerComment NVARCHAR(500) NULL&#xa;CHECK (Status IN ('Pending','Approved','Rejected'))" style="shape=swimlane;startSize=22;rounded=0;whiteSpace=wrap;html=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="360" width="420" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="250" edge="1" parent="1" source="203" target="200" style="endArrow=block;html=1;" value="FK_Tours_Countries"/>
+        <mxCell id="251" edge="1" parent="1" source="203" target="201" style="endArrow=block;html=1;" value="FK_Tours_Organizers"/>
+        <mxCell id="252" edge="1" parent="1" source="203" target="202" style="endArrow=block;html=1;" value="FK_Tours_Managers"/>
+        <mxCell id="253" edge="1" parent="1" source="205" target="203" style="endArrow=block;html=1;" value="FK_BookingRequests_Tours"/>
+        <mxCell id="254" edge="1" parent="1" source="205" target="204" style="endArrow=block;html=1;" value="FK_BookingRequests_Clients"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
